@@ -254,28 +254,32 @@ html{background:#fff}
 [data-mode=list] .tile-intro{display:none}
 @media(max-width:760px){.tile-intro{margin-top:9px;max-width:48ch}}
 
-/* Text actions share a thin frame. The pointer takes its size from the actual
-   border box, so larger type and narrow screens need no special coordinates. */
+/* Four open corners align with the viewfinder without changing the hit area. */
 .bar>div,.picker,.refs,.film-links,.dbar{gap:12px}
 .bar a,.bar a.mark,.refs a,.picker button,.channel-link,.cinema-head button,
 .film-links a,.next-work>a:last-child,.end a,.dbar button,.dbottom button{
   --frame-accent:#161616;
-  --frame-tint:rgb(0 0 0 / .045);
+  --corner:rgb(22 22 22 / .58);
+  --ends:var(--corner) 9px,transparent 9px calc(100% - 9px),var(--corner) 0;
+  --horizontal:linear-gradient(to right,var(--ends));
+  --vertical:linear-gradient(to bottom,var(--ends));
   display:inline-flex;align-items:center;justify-content:center;
-  min-height:44px;padding:8px 17px;border:1px solid rgb(20 20 20 / .35);
+  min-height:44px;padding:8px 17px;border:1px solid transparent;
+  background:var(--horizontal) top/100% 2px,var(--horizontal) bottom/100% 2px,
+             var(--vertical) left/2px 100%,var(--vertical) right/2px 100%;
+  background-origin:border-box;background-repeat:no-repeat;
   text-decoration:none;line-height:1.22;
-  transition:border-color .2s,color .2s,background-color .2s
+  transition:color .2s
 }
 .hero .bar a,.home .refs a,.home .end a,.cinema-head .channel-link,.cinema-head button,
 .cinema .film-links a,.dbar button,.dbottom button{
   --frame-accent:#f3dd68;
-  --frame-tint:rgb(243 221 104 / .08);
-  border-color:rgb(255 255 255 / .48)
+  --corner:rgb(255 255 255 / .72)
 }
 .bar a,.bar a.mark{min-width:6.25rem;padding-inline:1rem}
 .refs a{min-width:10.25rem}
 .picker button{min-width:5.55rem;padding-inline:12px}
-.picker button[aria-pressed=true]{border-color:#151515}
+.picker button[aria-pressed=true]{--corner:#151515}
 .film-links{margin-top:17px}
 .film-links a{min-width:12.6rem}
 .end a,.next-work>a:last-child{min-width:8.5rem}
@@ -283,7 +287,12 @@ html{background:#fff}
 .dbar button,.dbottom button{min-width:6.25rem}
 body :is(.bar a,.refs a,.picker button,.channel-link,.cinema-head button,
 .film-links a,.next-work>a:last-child,.end a,.dbar button,.dbottom button):is(:hover,:focus-visible){
-  text-decoration:none;color:var(--frame-accent);border-color:var(--frame-accent);background:var(--frame-tint)
+  text-decoration:none;color:var(--frame-accent);--corner:var(--frame-accent)
+}
+/* Let the moving brackets take over, including the inward motion on click. */
+html.using-viewfinder body :is(.bar a,.refs a,.picker button,.channel-link,.cinema-head button,
+.film-links a,.next-work>a:last-child,.end a,.dbar button,.dbottom button):hover{
+  --corner:transparent
 }
 .viewfinder.framing{mix-blend-mode:normal;color:var(--ring-color)}
 .viewfinder.framing .point{background:currentColor;opacity:.72}

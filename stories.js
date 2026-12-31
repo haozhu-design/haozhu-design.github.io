@@ -26,8 +26,6 @@
   const icons={
     pause:'M8 5v14M16 5v14',
     play:'M6 4l13 8-13 8z',
-    speaker:'M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12',
-    muted:'M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6',
     expand:'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',
     close:'M6 6l12 12M6 18L18 6'
   }
@@ -48,11 +46,6 @@
   const miniPlay=control('Pause film','pause',()=>{
     if(hero.paused)playFilm()
     else hero.pause()
-  })
-  const miniSound=control('Unmute film','muted',()=>{
-    pendingSound=false
-    if(hero.muted||hero.volume===0)unmute()
-    else hero.muted=true
   })
   control('Return to full video','expand',()=>{
     slot.scrollIntoView({block:'center',behavior:quiet.matches?'instant':'smooth'})
@@ -106,22 +99,26 @@
     stage.classList.remove('dragging')
   })
 
-  // Try quiet audio once. Never start at full volume on devices that
-  // reserve volume changes for the hardware buttons.
+  // Keep the same sound switch outside the fading mini-player controls.
   const lowVolume=.15
+  hero.muted=true
   try{hero.volume=lowVolume}catch{}
-  const softStart=hero.volume>0&&hero.volume<=lowVolume+.01
-  let pendingSound=false,started=false,floating=false,suspended=false
+  const soundMark=sound.querySelector('path:last-child')
+  const muteMark=soundMark.getAttribute('d')
+  let started=false,floating=false,suspended=false
   let enteringChapter=!!location.hash&&!['#top','#main','#overview','#film'].includes(location.hash)
   const externalPlayer=()=>document.fullscreenElement||hero.webkitDisplayingFullscreen||document.pictureInPictureElement===hero
   function refreshControls(){
     const silent=hero.muted||hero.volume===0
     hero.controls=!floating&&launch.hidden
-    sound.hidden=floating||!silent||hero.paused||!launch.hidden
+    sound.hidden=!launch.hidden
+    sound.classList.toggle('is-muted',silent)
+    sound.title=silent?'Unmute film':'Mute film'
+    sound.setAttribute('aria-label',sound.title)
+    soundMark.setAttribute('d',silent?muteMark:'M16 9q3 3 0 6M19 6q6 6 0 12')
     stage.classList.toggle('paused',hero.paused)
     book.classList.toggle('film-running',floating||(!hero.paused&&launch.hidden))
     describe(miniPlay,hero.paused?'Play film':'Pause film',hero.paused?'play':'pause')
-    describe(miniSound,silent?'Unmute film':'Mute film',silent?'muted':'speaker')
   }
   function dock(on){
     if(on===floating)return
@@ -144,15 +141,9 @@
     }
   }
   function showPoster(){
-    pendingSound=suspended=false
+    suspended=false
     launch.hidden=false
     dock(false)
-    refreshControls()
-  }
-  function unmute(){
-    pendingSound=false
-    if(!hero.volume)try{hero.volume=lowVolume}catch{}
-    hero.muted=false
     refreshControls()
   }
   async function playFilm(){
@@ -161,9 +152,8 @@
     }catch(error){
       if(error.name==='AbortError'||!hero.paused||hero.ended||suspended)return
       if(!hero.muted&&error.name==='NotAllowedError'){
-        // Autoplay policy can require a gesture. Keep the picture moving.
         hero.muted=true
-        pendingSound=softStart
+        refreshControls()
         return playFilm()
       }
       showPoster()
@@ -171,10 +161,9 @@
   }
   function startFilm(automatic){
     started=true
-    suspended=pendingSound=false
+    suspended=false
     label.innerHTML=caption
     filmPlayer.attach(hero,path)
-    hero.muted=automatic&&!softStart
     launch.hidden=true
     refreshControls()
     if(!automatic)hero.focus({preventScroll:true})
@@ -213,22 +202,14 @@
   if(!canAutoplay()||enteringChapter)showPoster()
   launch.addEventListener('click',()=>startFilm(false))
   sound.addEventListener('click',()=>{
-    unmute()
-    hero.focus({preventScroll:true})
-  })
-  // A deliberate interaction with the story can unlock audio after a
-  // blocked start. A viewer's mute, pause or volume choice always wins.
-  document.addEventListener('click',e=>{
-    if(!pendingSound||!e.isTrusted||hero.paused||!hero.muted||document.querySelector('dialog[open]'))return
-    if(e.target.closest('.screen,button,dialog,input')||(e.target.closest('a')&&!e.target.closest('.chapters')))return
-    unmute()
+    const silent=hero.muted||hero.volume===0
+    if(!hero.volume)try{hero.volume=lowVolume}catch{}
+    hero.muted=!silent
+    refreshControls()
   })
   hero.addEventListener('play',()=>{launch.hidden=true;refreshControls();placeFilm()})
   hero.addEventListener('playing',refreshControls)
-  hero.addEventListener('volumechange',()=>{
-    if(!hero.muted||hero.volume===0)pendingSound=false
-    refreshControls()
-  })
+  hero.addEventListener('volumechange',refreshControls)
   hero.addEventListener('pause',refreshControls)
   hero.addEventListener('timeupdate',updateProgress)
   hero.addEventListener('ended',()=>{
