@@ -29,6 +29,14 @@
   }
 })();
 
+// During the rest, hovering brings the next wave forward without layering two rotations.
+const greeting=document.querySelector('.greeting');
+greeting?.addEventListener('pointerenter',event=>{
+  if(event.pointerType==='touch')return;
+  const wave=greeting.querySelector('.wave')?.getAnimations?.()[0];
+  if(wave?.effect.getComputedTiming().progress>=.3)wave.currentTime=wave.effect.getTiming().delay;
+});
+
 const picker=document.querySelector('.picker');
 if(picker){
   const gallery=document.querySelector('.projects');
