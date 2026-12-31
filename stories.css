@@ -502,8 +502,6 @@
 .mind-observation .p9-pattern figcaption,#study-one .p10-protocol figcaption{font-family:var(--sans);color:#101110;font-weight:550;margin-top:clamp(18px,2.3vw,32px)}
 .mind-observation .p9-pattern figcaption span,#study-one .p10-protocol figcaption span{margin-top:.55em}
 .growth-process .sheets{gap:4px}
-.shape-films .action video{aspect-ratio:83/54}
-.shape-films figcaption{font-family:var(--sans);color:#141414;font-weight:550;font-size:clamp(1rem,1.28vw,1.48rem)}
 .state-comparison{margin-top:calc(var(--space)*.49);border-top:1px solid var(--line)}
 .state-comparison summary{cursor:pointer;padding:1.15em 0 .5em;letter-spacing:normal;font-size:clamp(1rem,1.15vw,1.32rem);font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center}
 .state-comparison summary::-webkit-details-marker{display:none}
@@ -528,13 +526,13 @@
  .surf-top .joint-intro{font-size:1.05rem}
  .surf-top .project-summary>div:first-child p{font-size:.975rem}
  .mind-observation,.signal-source{gap:32px}
- .shape-films .plate,.growth-process .plate{display:grid;grid-template-columns:60% 1fr;align-items:center;gap:14px}
- .growth-process .plate figcaption,.shape-films .plate figcaption{margin:0;font-size:.96rem}
+ .growth-process .plate{display:grid;grid-template-columns:60% 1fr;align-items:center;gap:14px}
+ .growth-process .plate figcaption{margin:0;font-size:.96rem}
  .condition-key{gap:.7em 1.2em;font-size:.95rem}
  .where-the-mind-wanders #study-two h2{max-width:22ch}
 }
 @media(max-width:420px){
- .shape-films .plate,.growth-process .plate{grid-template-columns:56% 1fr;gap:12px}
+ .growth-process .plate{grid-template-columns:56% 1fr;gap:12px}
  .growth-process .plate figcaption{font-size:.89rem}
  .condition-key{column-gap:.85em;font-size:.91rem}
  .condition-key li{gap:.32em}
@@ -621,7 +619,7 @@
 }
 .the-returners{--mini-aspect:.625}
 .casebook.film-running .entry{scroll-margin-top:calc(var(--reading-top) - var(--space))}
-.casebook.film-running :is(#study-two,#particle-behaviour,#choosing-the-shape){scroll-margin-top:var(--reading-top)}
+.casebook.film-running :is(#study-two,#particle-behaviour){scroll-margin-top:var(--reading-top)}
 .screen.is-mini video{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .screen.is-mini .dragging video{cursor:grabbing}
 @media (max-width:760px),(max-height:480px){
@@ -853,25 +851,45 @@
   .particle-cycle strong{padding-inline:.4em}
 }
 
-/* Keep the original preliminary test figure visible before the optional state comparison. */
-#choosing-the-shape{scroll-margin-top:clamp(78px,7vw,108px)}
-.shape-results{
-  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
-  gap:clamp(28px,4.1vw,72px);align-items:center;
-  margin-top:calc(var(--space)*.58);padding-top:calc(var(--space)*.5);
-  border-top:1px solid var(--rule)
+/* Keep the three moving examples aligned with the original test chart. */
+#choosing-the-shape{
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  gap:clamp(12px,1vw,18px) clamp(28px,3.7vw,68px);
+  margin-top:calc(var(--space)*.72);padding-top:calc(var(--space)*.48);
+  border-top:1px solid var(--rule);scroll-margin-top:var(--chapter-height,68px)
 }
-.shape-results h4{
-  margin:0 0 .56em;font-size:clamp(1.36rem,1.85vw,2.05rem);
-  font-weight:550;letter-spacing:-.012em;line-height:1.15
+#choosing-the-shape>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-items:start;row-gap:inherit}
+#choosing-the-shape :is(h3,h4){
+  margin:0;font-size:clamp(1.42rem,2vw,2.3rem);line-height:1.12;letter-spacing:-.012em;font-weight:600
 }
-.shape-results p{font-size:clamp(1.04rem,1.23vw,1.42rem);letter-spacing:normal;line-height:1.45;color:#343632;text-wrap:pretty}
-.shape-results p+p{margin-top:.65em}
+#choosing-the-shape p{font-size:var(--measure);letter-spacing:normal;line-height:1.45;color:#343632;text-wrap:pretty}
+.shape-films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(7px,.9vw,16px)}
+.shape-films .action video{aspect-ratio:83/54}
+.shape-films .action .toggle{right:4px;bottom:4px;width:clamp(28px,2.4vw,36px);height:auto;aspect-ratio:1}
+.shape-films .toggle svg{width:14px;height:14px}
+.shape-films figcaption{margin-top:9px;font:550 clamp(1rem,1.17vw,1.32rem)/1.25 var(--sans);color:#141414}
+.shape-films figcaption span{margin-top:3px;font-size:clamp(.9rem,1.05vw,1.2rem)}
 .shape-results strong{font-weight:550;color:#151514}
 .shape-results mark{color:#151514;background:linear-gradient(transparent 55%,var(--a) 55%);white-space:nowrap;font-weight:600}
 .shape-results .still::after{bottom:auto;top:21%;left:5%;width:clamp(26px,3vw,40px)}
-@media(max-width:900px){
-  .shape-results{grid-template-columns:1fr;max-width:670px;margin-inline:auto;gap:22px}
+@media(min-width:980px){
+  /* Clear the default floating film while scrolling through the comparison. */
+  .casebook:has(.screen.is-mini) #choosing-the-shape{
+    padding-inline-start:max(0px,calc(var(--mini-width) + var(--mini-gap) + 32px - (100vw - 100%)/2))
+  }
+}
+@media(max-width:979px){
+  .casebook.film-running #choosing-the-shape{scroll-margin-top:var(--reading-top)}
+}
+@media(min-width:761px) and (max-width:1079px){
+  .shape-films figcaption span{font-size:.84rem}
+}
+@media(max-width:760px){
+  #choosing-the-shape{grid-template-columns:1fr;row-gap:24px}
+  #choosing-the-shape>div{grid-row:auto;grid-template-rows:auto;row-gap:12px}
+  .shape-films figcaption{font-size:clamp(.82rem,3.7vw,1rem)}
+  .shape-films figcaption span{font-size:clamp(.76rem,3.3vw,.95rem)}
+  .shape-films .action .toggle{right:1px;bottom:1px}
 }
 @media(hover:none),(max-width:760px){
   .shape-results .still::after{opacity:1;background-size:13px 1.5px,1.5px 13px,auto}
