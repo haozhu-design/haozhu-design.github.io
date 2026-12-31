@@ -502,7 +502,7 @@
 .mind-observation .p9-pattern figcaption,#study-one .p10-protocol figcaption{font-family:var(--sans);color:#101110;font-weight:550;margin-top:clamp(18px,2.3vw,32px)}
 .mind-observation .p9-pattern figcaption span,#study-one .p10-protocol figcaption span{margin-top:.55em}
 .growth-process .sheets{gap:4px}
-.state-comparison{margin-top:calc(var(--space)*.49);border-top:1px solid var(--line)}
+.state-comparison{border-top:1px solid var(--line)}
 .state-comparison summary{cursor:pointer;padding:1.15em 0 .5em;letter-spacing:normal;font-size:clamp(1rem,1.15vw,1.32rem);font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center}
 .state-comparison summary::-webkit-details-marker{display:none}
 .state-comparison summary::after{content:"+";font-size:1.45em;line-height:1}
@@ -854,39 +854,35 @@
 /* Keep the three moving examples aligned with the original test chart. */
 #choosing-the-shape{
   display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
-  gap:clamp(12px,1vw,18px) clamp(28px,3.7vw,68px);
-  margin-top:calc(var(--space)*.72);padding-top:calc(var(--space)*.48);
+  gap:clamp(15px,1.35vw,24px) clamp(36px,5.4vw,96px);
+  margin-top:calc(var(--space)*.85);padding-block:calc(var(--space)*.75);
   border-top:1px solid var(--rule);scroll-margin-top:var(--chapter-height,68px)
 }
 #choosing-the-shape>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-items:start;row-gap:inherit}
 #choosing-the-shape :is(h3,h4){
   margin:0;font-size:clamp(1.42rem,2vw,2.3rem);line-height:1.12;letter-spacing:-.012em;font-weight:600
 }
-#choosing-the-shape p{font-size:var(--measure);letter-spacing:normal;line-height:1.45;color:#343632;text-wrap:pretty}
-.shape-films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(7px,.9vw,16px)}
+#choosing-the-shape p{
+  margin-bottom:clamp(10px,1.1vw,20px);font-size:var(--measure);
+  letter-spacing:normal;line-height:1.55;color:#343632;text-wrap:pretty
+}
+.shape-films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,26px)}
 .shape-films .action video{aspect-ratio:83/54}
 .shape-films .action .toggle{right:4px;bottom:4px;width:clamp(28px,2.4vw,36px);height:auto;aspect-ratio:1}
 .shape-films .toggle svg{width:14px;height:14px}
-.shape-films figcaption{margin-top:9px;font:550 clamp(1rem,1.17vw,1.32rem)/1.25 var(--sans);color:#141414}
-.shape-films figcaption span{margin-top:3px;font-size:clamp(.9rem,1.05vw,1.2rem)}
+.shape-films figcaption{margin-top:clamp(12px,1.1vw,18px);font:550 clamp(1rem,1.17vw,1.32rem)/1.3 var(--sans);color:#141414}
+.shape-films figcaption span{margin-top:5px;font-size:clamp(.9rem,1.05vw,1.2rem)}
 .shape-results strong{font-weight:550;color:#151514}
 .shape-results mark{color:#151514;background:linear-gradient(transparent 55%,var(--a) 55%);white-space:nowrap;font-weight:600}
 .shape-results .still::after{bottom:auto;top:21%;left:5%;width:clamp(26px,3vw,40px)}
-@media(min-width:980px){
-  /* Clear the default floating film while scrolling through the comparison. */
-  .casebook:has(.screen.is-mini) #choosing-the-shape{
-    padding-inline-start:max(0px,calc(var(--mini-width) + var(--mini-gap) + 32px - (100vw - 100%)/2))
-  }
-}
-@media(max-width:979px){
-  .casebook.film-running #choosing-the-shape{scroll-margin-top:var(--reading-top)}
-}
 @media(min-width:761px) and (max-width:1079px){
   .shape-films figcaption span{font-size:.84rem}
 }
 @media(max-width:760px){
-  #choosing-the-shape{grid-template-columns:1fr;row-gap:24px}
+  #choosing-the-shape{grid-template-columns:1fr;row-gap:32px}
   #choosing-the-shape>div{grid-row:auto;grid-template-rows:auto;row-gap:12px}
+  #choosing-the-shape p{margin-bottom:6px}
+  .shape-films{gap:clamp(7px,2.3vw,12px)}
   .shape-films figcaption{font-size:clamp(.82rem,3.7vw,1rem)}
   .shape-films figcaption span{font-size:clamp(.76rem,3.3vw,.95rem)}
   .shape-films .action .toggle{right:1px;bottom:1px}
