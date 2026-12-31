@@ -64,10 +64,10 @@ h2{font-size:clamp(2rem,3.1vw,3.875rem)}
   .wave{animation:wave-hello 2s ease-in-out .35s infinite}
 }
 .intro h1{font-size:clamp(6rem,9.6vw,12rem);font-weight:400;letter-spacing:-.024em;line-height:1.02;margin-left:-.082em}
-.intro p{font-size:clamp(1.375rem,2vw,2.15rem);line-height:1.28;max-width:22em;letter-spacing:-.012em;color:#f5f5f2;text-wrap:balance;margin-top:clamp(19px,1.8vw,32px)}
+.intro p{font-size:clamp(1.375rem,2vw,2.15rem);line-height:1.28;max-width:25em;letter-spacing:-.012em;color:#f5f5f2;text-wrap:balance;margin-top:clamp(19px,1.8vw,32px)}
 .bio{
   --quote-space:2rem;
-  display:grid;grid-template-columns:clamp(160px,14.4vw,260px) minmax(0,clamp(455px,41vw,560px));
+  display:grid;grid-template-columns:clamp(160px,14.4vw,260px) minmax(0,27.5rem);
   align-items:start;column-gap:calc(var(--quote-space) + clamp(16px,1.5vw,30px));
   padding:clamp(24px,2.7vw,54px) var(--quote-space) clamp(32px,5vw,96px) 0;
   position:relative;text-align:left
@@ -75,7 +75,7 @@ h2{font-size:clamp(2rem,3.1vw,3.875rem)}
 .bio:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,#ffffff4a,#ffffff36 48%,transparent 80%)}
 .portrait img{width:100%;height:auto}
 .bio-quote{margin:0;font:400 1rem/1.5 var(--sans);color:#e9e9e6}
-.bio-quote p{position:relative;text-wrap:balance}
+.bio-quote p{position:relative;text-wrap:pretty}
 .bio-quote p+p{margin-top:.78em}
 .bio-quote p:first-child::before,.bio-quote p:last-child::after{
   position:absolute;color:#fff;font:400 2.85em/1 Georgia,"Times New Roman",serif;pointer-events:none
@@ -169,9 +169,9 @@ html:has(dialog[open]){overflow:hidden}
 
 @media(max-width:1020px){
   .intro h1{font-size:clamp(4.5rem,10vw,6.6rem)}
-  .intro p{max-width:20em;font-size:1.3rem}
+  .intro p{font-size:1.3rem}
   .art video{left:24%}
-  .bio{grid-template-columns:clamp(135px,16vw,160px) minmax(0,26rem)}
+  .bio{grid-template-columns:clamp(135px,16vw,160px) minmax(0,27.5rem)}
   .art:after{background:linear-gradient(90deg,#030303 24%,#030303dd 38%,#030303bf 68%,#03030389 79%,transparent 99%),linear-gradient(0deg,#03030397,transparent 35%,transparent 80%,#03030399)}
 }
 @media(min-width:741px) and (max-width:920px){
@@ -198,10 +198,10 @@ html:has(dialog[open]){overflow:hidden}
   .hero{--sky:clamp(110px,35svh,416px);min-height:0;background:linear-gradient(transparent calc(var(--sky) - 28px),#030303a3 calc(var(--sky) + 48px),#030303ca calc(var(--sky) + 156px))}
   .intro{flex:none;min-height:0;padding-block:max(30px,calc(var(--sky) - 2.25rem)) 18px}
   .intro h1{font-size:clamp(4rem,15.4vw,6.5rem)}
-  .intro p{font-size:clamp(1.15rem,5vw,1.55rem);line-height:1.32;margin-top:15px;max-width:20em;text-wrap:pretty}
+  .intro p{font-size:clamp(1rem,4.1vw,1.55rem);line-height:1.32;margin-top:15px}
   .art video{inset:0 0 auto;height:80svh;width:100%;object-position:50% 48%}
   .art:after{background:linear-gradient(to bottom,#030303b0,transparent 16svh,transparent 53svh,#030303 80svh)}
-  .bio{order:1;padding-block:28px 24px;grid-template-columns:clamp(84px,21vw,135px) minmax(0,1fr)}
+  .bio{order:1;padding-block:28px 24px;grid-template-columns:clamp(84px,21vw,135px) minmax(0,27.5rem)}
   .bio:before{background:#ffffff45}
   .credit{position:relative;bottom:auto;transform:none;height:auto;justify-content:space-between;padding-bottom:22px}
   .credit:before{content:none}
@@ -235,11 +235,14 @@ html:has(dialog[open]){overflow:hidden}
   .dbar button,.dbottom button{padding:13px}
 }
 @media(max-width:580px){
-  .bio{--quote-space:1.5rem;row-gap:1rem;column-gap:calc(var(--quote-space) + 12px);align-items:center}
-  .background-copy,.bio-quote{display:contents}
-  .bio-quote p{font-size:.94rem}
-  .bio-quote p+p,.bio .refs{grid-column:1/-1;margin:0}
+  .bio{--quote-space:1.35rem;grid-template-columns:clamp(65px,18vw,104px) minmax(0,1fr);column-gap:calc(var(--quote-space) + 8px)}
+  .bio-quote{font-size:.94rem}
+  .bio .refs{margin-right:calc(-1 * var(--quote-space))}
   .bio-quote p:first-child::before,.bio-quote p:last-child::after{font-size:2.1em}
+}
+@media(max-width:369px){
+  .bio{grid-template-columns:minmax(0,1fr);padding-left:var(--quote-space);row-gap:1.25rem}
+  .portrait{width:5.5rem}
 }
 @media(max-width:740px) and (max-height:500px) and (orientation:landscape){
   .hero{--sky:12svh}
