@@ -531,24 +531,21 @@
 
 /* The sound switch stays visible even when the player chrome fades out. */
 .screen .film-sound{
-  --sound-size:clamp(44px,3.4vw,54px);
+  --sound-size:calc((clamp(44px,3.4vw,54px) + clamp(52px,4.9vw,76px)) / 2);
   position:absolute;z-index:2;top:clamp(9px,1.15vw,20px);right:clamp(9px,1.15vw,20px);
   width:var(--sound-size);height:var(--sound-size);display:grid;place-items:center;
   color:white;background:#101010c4;border-radius:50%;backdrop-filter:blur(6px);
   box-shadow:inset 0 0 0 1px #ffffff40,0 2px 9px #0002;
   touch-action:manipulation;transition:background-color .18s
 }
-.screen .film-sound.is-muted{--sound-size:clamp(52px,4.9vw,76px)}
 .screen .film-sound svg{width:56%;height:56%}
 .screen .film-sound path:first-child{fill:currentColor;stroke-width:1.1}
 .screen .film-sound.is-muted path:last-child{stroke:#f3dd68;stroke-width:2.4}
 .screen .film-sound:is(:hover,:focus-visible){background:#080808eb}
 .screen .film-sound:focus-visible{outline:2px solid #fff;outline-offset:1px}
-.screen.is-mini .film-sound{--sound-size:34px;top:6px;left:6px;right:auto}
-.screen.is-mini .film-sound.is-muted{--sound-size:40px}
+.screen.is-mini .film-sound{--sound-size:37px;top:6px;left:6px;right:auto}
 @media (max-width:760px),(max-height:480px){
-  .screen.is-mini .film-sound{top:4px;left:4px}
-  .screen.is-mini .film-sound.is-muted{--sound-size:38px}
+  .screen.is-mini .film-sound{--sound-size:36px;top:4px;left:4px}
 }
 
 /* Keep the opening in the grid while its film follows the reader. */

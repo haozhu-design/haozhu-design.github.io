@@ -48,7 +48,7 @@
     if(frame) cancelAnimationFrame(frame);
     frame=0;
     cursor.hidden=true;
-    cursor.classList.remove('holding','pressed','framing');
+    cursor.classList.remove('holding','pressed','on-link');
     root.classList.remove('using-viewfinder');
   }
   function request(){
@@ -70,12 +70,16 @@
       cursor.classList.toggle('holding',!!target);
     }
     box=null;
-    const accent=target && getComputedStyle(target).getPropertyValue('--frame-accent').trim();
-    cursor.classList.toggle('framing',!!accent);
+    const accent=target && getComputedStyle(target).getPropertyValue('--link-accent').trim();
+    cursor.classList.toggle('on-link',!!accent);
     if(!target) return;
-    if(accent) cursor.style.setProperty('--ring-color',accent);
+    // The underline highlights a text action. Keep only the pointer dot here.
+    if(accent){
+      cursor.style.setProperty('--dot-color',accent);
+      return;
+    }
     const r=target.getBoundingClientRect();
-    const pad=accent ? 0 : target.matches('.tile,.next') ? 6 : 4;
+    const pad=target.matches('.tile,.next') ? 6 : 4;
     const l=Math.max(3,r.left-pad), t=Math.max(3,r.top-pad);
     const b=Math.min(root.clientHeight-3,r.bottom+pad);
     const right=Math.min(root.clientWidth-3,r.right+pad);

@@ -100,9 +100,9 @@
   })
 
   // Keep the same sound switch outside the fading mini-player controls.
-  const lowVolume=.15
+  const defaultVolume=1
   hero.muted=true
-  try{hero.volume=lowVolume}catch{}
+  try{hero.volume=defaultVolume}catch{}
   const soundMark=sound.querySelector('path:last-child')
   const muteMark=soundMark.getAttribute('d')
   let started=false,floating=false,suspended=false
@@ -203,7 +203,7 @@
   launch.addEventListener('click',()=>startFilm(false))
   sound.addEventListener('click',()=>{
     const silent=hero.muted||hero.volume===0
-    if(!hero.volume)try{hero.volume=lowVolume}catch{}
+    if(!hero.volume)try{hero.volume=defaultVolume}catch{}
     hero.muted=!silent
     refreshControls()
   })
