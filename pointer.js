@@ -22,25 +22,6 @@
   let x=0,y=0, cx=0,cy=0, hw=15,hh=15;
   let frame=0, time=0, down=false, active=false, dirty=true, box=null, target=null;
 
-  // Keep each navigation label a single accessible link when its letters roll over.
-  function prepareNav(){
-    if (!enabled()) return;
-    for(const a of document.querySelectorAll('.bar>div a:not(.roll-link)')){
-      if(a.children.length) continue;
-      const label=a.textContent;
-      const line=document.createElement('span');
-      line.setAttribute('aria-hidden','true');
-      Array.from(label).forEach((ch,i)=>{
-        const glyph=document.createElement('span');
-        glyph.dataset.letter=glyph.textContent=ch;
-        glyph.style.setProperty('--delay',(i*19)+'ms');
-        line.append(glyph);
-      });
-      a.setAttribute('aria-label',label);
-      a.replaceChildren(line);
-      a.classList.add('roll-link');
-    }
-  }
   function hide(){
     active=down=false;
     target=box=null;
@@ -48,7 +29,7 @@
     if(frame) cancelAnimationFrame(frame);
     frame=0;
     cursor.hidden=true;
-    cursor.classList.remove('holding','pressed','on-link');
+    cursor.classList.remove('holding','pressed');
     root.classList.remove('using-viewfinder');
   }
   function request(){
@@ -70,18 +51,15 @@
       cursor.classList.toggle('holding',!!target);
     }
     box=null;
-    const accent=target && getComputedStyle(target).getPropertyValue('--link-accent').trim();
-    cursor.classList.toggle('on-link',!!accent);
     if(!target) return;
-    // The underline highlights a text action. Keep only the pointer dot here.
-    if(accent){
-      cursor.style.setProperty('--dot-color',accent);
-      return;
-    }
     const r=target.getBoundingClientRect();
-    const pad=target.matches('.tile,.next') ? 6 : 4;
-    const l=Math.max(3,r.left-pad), t=Math.max(3,r.top-pad);
-    const b=Math.min(root.clientHeight-3,r.bottom+pad);
+    // The link remains easy to tap. Frame its text, excluding the extra touch padding.
+    const style=getComputedStyle(target);
+    const label=style.getPropertyValue('--link-accent') && parseFloat(style.fontSize)>0;
+    const trim=label ? Math.max(0,(r.height-parseFloat(style.lineHeight))/2) : 0;
+    const pad=label || target.matches('.tile,.next') ? 6 : 4;
+    const l=Math.max(3,r.left-pad), t=Math.max(3,r.top+trim-pad);
+    const b=Math.min(root.clientHeight-3,r.bottom-trim+pad);
     const right=Math.min(root.clientWidth-3,r.right+pad);
     box={cx:(l+right)/2,cy:(t+b)/2, hw:Math.max(15,(right-l)/2), hh:Math.max(14,(b-t)/2)};
   }
@@ -146,6 +124,6 @@
   for(const dialog of dialogs) new MutationObserver(refresh).observe(dialog,{attributes:true,attributeFilter:['open']});
   const film=document.querySelector('.start-film');
   if(film) new MutationObserver(refresh).observe(film,{attributes:true,attributeFilter:['hidden']});
-  for(const q of [fine,quiet,contrast]) q.addEventListener?.('change',()=>{hide();prepareNav()});
-  prepareNav();
+  for(const q of [fine,quiet,contrast]) q.addEventListener?.('change',hide);
+  document.fonts?.ready.then(refresh);
 })();
