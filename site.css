@@ -253,3 +253,59 @@ html{background:#fff}
 .tile-intro{max-width:54ch;margin-top:12px;font-size:clamp(1rem,1.14vw,1.325rem);line-height:1.43;letter-spacing:-.012em;color:#333532;text-wrap:pretty}
 [data-mode=list] .tile-intro{display:none}
 @media(max-width:760px){.tile-intro{margin-top:9px;max-width:48ch}}
+
+/* Text actions share a thin frame. The pointer takes its size from the actual
+   border box, so larger type and narrow screens need no special coordinates. */
+.bar>div,.picker,.refs,.film-links,.dbar{gap:12px}
+.bar a,.bar a.mark,.refs a,.picker button,.channel-link,.cinema-head button,
+.film-links a,.next-work>a:last-child,.end a,.dbar button,.dbottom button{
+  --frame-accent:#161616;
+  --frame-tint:rgb(0 0 0 / .045);
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:8px 17px;border:1px solid rgb(20 20 20 / .35);
+  text-decoration:none;line-height:1.22;
+  transition:border-color .2s,color .2s,background-color .2s
+}
+.hero .bar a,.home .refs a,.home .end a,.cinema-head .channel-link,.cinema-head button,
+.cinema .film-links a,.dbar button,.dbottom button{
+  --frame-accent:#f3dd68;
+  --frame-tint:rgb(243 221 104 / .08);
+  border-color:rgb(255 255 255 / .48)
+}
+.bar a,.bar a.mark{min-width:6.25rem;padding-inline:1rem}
+.refs a{min-width:10.25rem}
+.picker button{min-width:5.55rem;padding-inline:12px}
+.picker button[aria-pressed=true]{border-color:#151515}
+.film-links{margin-top:17px}
+.film-links a{min-width:12.6rem}
+.end a,.next-work>a:last-child{min-width:8.5rem}
+.cinema-head .channel-link,.cinema-head button{min-width:7rem}
+.dbar button,.dbottom button{min-width:6.25rem}
+body :is(.bar a,.refs a,.picker button,.channel-link,.cinema-head button,
+.film-links a,.next-work>a:last-child,.end a,.dbar button,.dbottom button):is(:hover,:focus-visible){
+  text-decoration:none;color:var(--frame-accent);border-color:var(--frame-accent);background:var(--frame-tint)
+}
+.viewfinder.framing{mix-blend-mode:normal;color:var(--ring-color)}
+.viewfinder.framing .point{background:currentColor;opacity:.72}
+@media(max-width:760px){
+  .bar>div,.picker,.refs,.film-links{gap:9px}
+  .bar a,.bar a.mark{min-width:clamp(4.5rem,21vw,5.5rem);padding:8px 11px}
+  .picker{margin-right:0}
+  .picker button{min-width:0;width:40px;min-height:40px;padding:0}
+  .refs>a{min-width:0;padding-inline:12px;flex:1 1 9rem}
+  .film-links a{min-width:0;flex:1 1 12rem;padding-inline:10px}
+  .cinema-head .channel-link,.cinema-head button{min-width:0;padding-inline:11px}
+  .cinema-head button{margin-left:auto}
+}
+@media(max-width:520px){
+  .cinema-head{flex-wrap:wrap;gap:10px;margin-bottom:18px;padding-bottom:15px}
+  .cinema-head h2{flex-basis:100%}
+  .cinema-head .channel-link,.cinema-head button{min-width:7.2rem}
+  .refs a{font-size:.92rem}
+  .end a{min-width:0}
+}
+@media(max-width:359px){
+  .bar a,.bar a.mark{min-width:0;width:4.25rem;padding-inline:4px}
+  .picker button{width:36px}
+  .work-top{gap:8px}
+}

@@ -16,7 +16,7 @@
   const corners = [...focus.firstElementChild.children];
   const dialogs = Array.from(document.querySelectorAll('dialog'));
   const controls = 'a[href], button:not(:disabled), [role="button"]';
-  const native = 'input,textarea,select,[contenteditable="true"],iframe,video[controls],audio[controls],button:disabled';
+  const native = 'input,textarea,select,[contenteditable="true"],iframe,video[controls],.is-mini video,audio[controls],button:disabled';
   const enabled = () => fine.matches && !quiet.matches && !contrast.matches;
   const px = (x,y) => 'translate3d('+x+'px,'+y+'px,0)';
   let x=0,y=0, cx=0,cy=0, hw=15,hh=15;
@@ -48,7 +48,7 @@
     if(frame) cancelAnimationFrame(frame);
     frame=0;
     cursor.hidden=true;
-    cursor.classList.remove('holding','pressed');
+    cursor.classList.remove('holding','pressed','framing');
     root.classList.remove('using-viewfinder');
   }
   function request(){
@@ -70,9 +70,12 @@
       cursor.classList.toggle('holding',!!target);
     }
     box=null;
+    const accent=target && getComputedStyle(target).getPropertyValue('--frame-accent').trim();
+    cursor.classList.toggle('framing',!!accent);
     if(!target) return;
+    if(accent) cursor.style.setProperty('--ring-color',accent);
     const r=target.getBoundingClientRect();
-    const pad=target.matches('.tile,.next') ? 6 : 4;
+    const pad=accent ? 0 : target.matches('.tile,.next') ? 6 : 4;
     const l=Math.max(3,r.left-pad), t=Math.max(3,r.top-pad);
     const b=Math.min(root.clientHeight-3,r.bottom+pad);
     const right=Math.min(root.clientWidth-3,r.right+pad);

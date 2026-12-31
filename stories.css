@@ -529,7 +529,7 @@
  .condition-key li{gap:.32em}
 }
 
-/* The film starts muted. Keep the mute control clear of the native scrubber. */
+/* Keep the unmute control clear of the native scrubber. */
 .screen .film-sound{
   position:absolute;top:clamp(9px,1.05vw,18px);right:clamp(9px,1.05vw,18px);
   width:42px;height:42px;display:grid;place-items:center;color:#fff;
@@ -537,6 +537,76 @@
 }
 .screen .film-sound:is(:hover,:focus-visible){background:#101010e0}
 .screen .film-sound:focus-visible{outline-color:#fff}
+
+/* Keep the opening in the grid while its film follows the reader. */
+.film-stage{position:relative;width:100%;height:100%}
+.screen.is-mini{overflow:visible;isolation:auto;background:transparent}
+.screen.is-mini .film-stage{
+  position:fixed;z-index:8;
+  top:calc(var(--chapter-height,60px) + var(--mini-gap));
+  left:max(var(--mini-gap),env(safe-area-inset-left));
+  width:var(--mini-width);height:auto;aspect-ratio:16/9;
+  overflow:hidden;isolation:isolate;border-radius:9px;background:#0b0b0b;
+  box-shadow:0 0 0 1px #0001,0 4px 16px #0002,0 12px 32px #0002;
+  color:#fff
+}
+.the-returners .screen.is-mini .film-stage{aspect-ratio:16/10}
+.is-mini .mini-tools{
+  position:absolute;inset:0;display:flex;align-items:end;gap:2px;
+  opacity:0;pointer-events:none;padding:0 5px 5px;
+  background:linear-gradient(0deg,#000b,transparent 44%);
+  transition:opacity .18s
+}
+.is-mini .film-stage:is(.awake,.paused,:focus-within) .mini-tools,
+.is-mini .mini-tools:focus-within{opacity:1}
+.is-mini .mini-tools button{
+  display:grid;place-items:center;flex:none;width:36px;height:36px;
+  border-radius:50%;color:white;pointer-events:auto;
+  filter:drop-shadow(0 1px 2px #0006)
+}
+.is-mini .mini-tools button:first-child svg{stroke-width:2.6}
+.is-mini .mini-tools button:nth-child(3){margin-left:auto}
+.is-mini .mini-tools .mini-close{
+  position:absolute;top:6px;right:6px;background:#10101099;width:32px;height:32px
+}
+.is-mini .mini-tools button:is(:hover,:focus-visible){background:#111c}
+.is-mini .mini-tools button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.mini-progress{display:none}
+.is-mini .mini-progress{
+  display:block;pointer-events:none;position:absolute;inset:auto 0 0;
+  height:2px;transform-origin:left;background:#fff9
+}
+@media (prefers-reduced-motion:no-preference){
+  .screen.is-mini .film-stage{animation:film-dock .22s cubic-bezier(.2,.72,.25,1);transform-origin:top left}
+  @keyframes film-dock{from{transform:translateY(-7px) scale(1.06);opacity:.55}to{transform:none;opacity:1}}
+  .is-mini .mini-progress{transition:transform .24s linear}
+}
+@media (max-width:760px),(max-height:480px){
+  .screen.is-mini .film-stage{border-radius:7px}
+  .is-mini .mini-tools{padding:0 3px 2px;background:linear-gradient(0deg,#000c,transparent 52%)}
+  .is-mini .mini-tools .mini-close{top:4px;right:4px}
+}
+
+@media (hover:none){
+  .is-mini .film-stage:not(.awake,.paused,:focus-within) .mini-tools button{pointer-events:none}
+}
+@media print{.screen.is-mini .film-stage{position:relative;top:0;left:0;width:100%;box-shadow:none}.mini-tools{display:none!important}}
+
+/* Chapter jumps land with the heading below the player, including on touch screens. */
+.casebook{
+  --mini-gap:clamp(12px,1.25vw,22px);--mini-width:clamp(226px,20vw,340px);
+  --mini-aspect:.5625;
+  --reading-top:calc(var(--chapter-height,60px) + var(--mini-gap)*2 + var(--mini-width)*var(--mini-aspect) + 4px)
+}
+.the-returners{--mini-aspect:.625}
+.casebook.film-running .entry{scroll-margin-top:calc(var(--reading-top) - var(--space))}
+.casebook.film-running :is(#study-two,#particle-behaviour,#choosing-the-shape){scroll-margin-top:var(--reading-top)}
+.screen.is-mini video{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.screen.is-mini .dragging video{cursor:grabbing}
+@media (max-width:760px),(max-height:480px){
+  .casebook{--mini-gap:10px;--mini-width:clamp(156px,46vw,218px)}
+}
+@media (max-height:430px){.casebook{--mini-width:clamp(145px,51vh,198px)}}
 
 /* The study uses the yellow, paper-grey and hand drawings from the research spreads. */
 .where-the-mind-wanders{--paper:#f2f4ed;--measure:clamp(1rem,1.14vw,1.3rem);--rule:#d7d8d4;--inset:clamp(25px,3vw,58px)}
